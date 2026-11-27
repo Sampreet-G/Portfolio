@@ -70,7 +70,7 @@
   transition: background 0.2s, color 0.2s;
   margin-left: 0.5rem;
 }
-.resumeBtn:hover { background: rgba(126,232,162,0.1); }
+.resumeBtn:hover { background: rgba(129,140,248,0.1); }
 .hamburger {
   display: none;
   flex-direction: column;
@@ -135,7 +135,7 @@
   transition: background 0.2s;
 }
 .themeToggle:hover {
-  background: rgba(126,232,162,0.1);
+  background: rgba(129,140,248,0.1);
 }
 .mobileThemeToggle {
   background: none;

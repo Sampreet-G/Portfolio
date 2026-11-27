@@ -21,7 +21,7 @@
 }
 .grid {
   display: grid;
-  grid-template-columns: repeat(3,1fr);
+  grid-template-columns: repeat(2,1fr);
   gap: 1.5rem;
 }
 .card {
@@ -40,10 +40,10 @@
 .card:hover {
   border-color: var(--pcolor, var(--green));
   transform: translateY(-5px);
-  box-shadow: 0 16px 40px rgba(0,0,0,0.35), 0 0 0 1px var(--pcolor);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.35), 0 0 0 1px var(--pcolor), 0 0 32px -8px var(--pcolor);
 }
 .featured {
-  border-color: rgba(126,232,162,0.2);
+  border-color: rgba(129,140,248,0.2);
 }
 .cardTop { display: flex; flex-direction: column; gap: 0.75rem; }
 .cardMeta {
@@ -104,7 +104,10 @@
   padding: 2px 8px;
   border-radius: 3px;
 }
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
+  .grid { grid-template-columns: repeat(2,1fr); }
+}
+@media (max-width: 700px) {
   .grid { grid-template-columns: 1fr; }
   .section { padding: 5rem 1.5rem; }
 }

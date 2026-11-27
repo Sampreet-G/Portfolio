@@ -95,7 +95,7 @@
 .cardBg {
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse at 50% 0%, rgba(126,232,162,0.08) 0%, transparent 70%);
+  background: radial-gradient(ellipse at 50% 0%, rgba(129,140,248,0.08) 0%, transparent 70%);
   border-radius: 16px;
   pointer-events: none;
 }
@@ -112,21 +112,21 @@
   text-align: center;
   transition: border-color 0.3s;
 }
-.cardInner:hover { border-color: rgba(126,232,162,0.4); }
+.cardInner:hover { border-color: rgba(129,140,248,0.4); }
 
 .avatar {
   width: 96px;
   height: 96px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #1A3020, #0D2A1A);
-  border: 2px solid var(--green);
+  background: linear-gradient(135deg, #1a1f3c, #0f1333);
+  border: 2px solid var(--accent);
   display: flex;
   align-items: center;
   justify-content: center;
   font-family: var(--font-display);
   font-size: 2rem;
   font-weight: 800;
-  color: var(--green);
+  color: var(--accent);
 }
 .cardName {
   font-family: var(--font-display);
@@ -165,8 +165,8 @@
   font-family: var(--font-mono);
   font-size: 0.75rem;
   color: var(--green);
-  background: rgba(126,232,162,0.08);
-  border: 1px solid rgba(126,232,162,0.25);
+  background: rgba(129,140,248,0.08);
+  border: 1px solid rgba(129,140,248,0.25);
   padding: 6px 14px;
   border-radius: 999px;
 }

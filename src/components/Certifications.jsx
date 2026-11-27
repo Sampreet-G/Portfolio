@@ -3,12 +3,11 @@ import { useReveal } from './useReveal.js'
 import styles from './Certifications.module.css'
 
 const certs = [
-  { title: 'Supervised Machine Learning: Regression & Classification', issuer: 'DeepLearning.AI · Coursera', icon: '🧠', color: '#D2A8FF', link: 'https://coursera.org/verify/XDWOVOYWNHLC' },
-  { title: 'Developing Front-End Apps with React', issuer: 'IBM', icon: '⚛️', color: '#79C0FF', link: null },
-  { title: 'Cyber Suraksha Course (40 hours)', issuer: 'Tata Strive & Microsoft', icon: '🔐', color: '#7EE8A2', link: null },
-  { title: 'Web Designing: HTML, CSS, Bootstrap', issuer: 'Netaji Subhash Engineering College', icon: '🎨', color: '#FFA657', link: 'https://certificates.asd.org.in/generate/62069' },
-  { title: 'Web5 Fundamentals Course', issuer: 'Udemy', icon: '🌐', color: '#E3B341', link: null },
-  { title: 'Smart India Hackathon Participation', issuer: 'Ministry of Education, India', icon: '🏆', color: '#FF7B72', link: null },
+  { title: 'Machine Learning with Python', issuer: 'IBM / Coursera', icon: '🤖', color: '#818CF8', link: null },
+  { title: 'Supervised Machine Learning: Regression & Classification', issuer: 'DeepLearning.AI / Coursera', icon: '🧠', color: '#C084FC', link: 'https://coursera.org/verify/XDWOVOYWNHLC' },
+  { title: 'Software Development Job Simulation', issuer: 'Citi Technology / Forage', icon: '💼', color: '#34D399', link: null },
+  { title: 'Cyber Suraksha Program (40 hrs)', issuer: 'Tata Strive & Microsoft', icon: '🔐', color: '#FB923C', link: null },
+  { title: 'Smart India Hackathon 2025 — Intra-College Finalist', issuer: 'Ministry of Education, India', icon: '🏆', color: '#FBBF24', link: null },
 ]
 
 export default function Certifications() {

@@ -5,54 +5,71 @@ import styles from './Projects.module.css'
 const projects = [
   {
     id: 1,
-    title: 'ResumeAI',
-    subtitle: 'AI-Powered Resume Analyzer',
-    description: 'A full-stack ML web app that analyzes uploaded resumes, predicts suitable job roles using NLP + Logistic Regression, and generates ATS scores. Features a futuristic glassmorphism UI.',
-    stack: ['React','FastAPI','Python','TF-IDF','Scikit-learn','Tailwind CSS','Vercel','Render'],
+    title: 'CareerCraft',
+    subtitle: 'AI-Powered Career & Interview Platform',
+    description: 'A full-stack career and interview platform with AI-powered career guidance, resume analysis, and mock interviews. Built with Next.js, Django REST, and PostgreSQL — containerized with Docker.',
+    stack: ['Next.js','TypeScript','Django REST','PostgreSQL','Redis','Celery','Docker','JWT'],
     highlights: [
-      'NLP with TF-IDF vectorization + Logistic Regression for job role prediction',
-      'PDF parsing using pdfplumber with ATS score generation',
-      'CORS-integrated FastAPI backend deployed on Render',
+      'REST APIs with JWT authentication for interview generation, evaluation, and coding assessments',
+      'Integrated Monaco Editor and Judge0 for in-browser coding assessments',
+      'Redis/Celery task queue for async processing; fully containerized with Docker',
+    ],
+    live: null,
+    github: 'https://github.com/Sampreet-G/CareerCraft',
+    color: '#C084FC',
+    featured: true,
+    tag: 'AI + Full Stack'
+  },
+  {
+    id: 2,
+    title: 'ResumeAI',
+    subtitle: 'AI Resume Analyzer',
+    description: 'An AI resume analyzer that extracts PDF text and predicts suitable job roles using TF-IDF and Logistic Regression. FastAPI backend for ML inference and a React frontend for seamless UX.',
+    stack: ['React','FastAPI','Python','TF-IDF','Scikit-learn','REST APIs','Vercel','Render'],
+    highlights: [
+      'TF-IDF vectorization + Logistic Regression for job role prediction',
+      'FastAPI backend for PDF processing, ML inference, and REST APIs',
+      'Deployed live on Vercel (frontend) and Render (backend)',
     ],
     live: 'https://ai-resume-analyzer-two-nu.vercel.app/',
     github: 'https://github.com/Sampreet-G/AI-Resume-Analyzer',
-    color: '#7EE8A2',
+    color: '#34D399',
     featured: true,
     tag: 'ML + Full Stack'
   },
   {
-    id: 2,
+    id: 3,
+    title: 'PocketPath',
+    subtitle: 'Personal Finance Tracker',
+    description: 'A full-stack personal finance platform with JWT authentication and Google OAuth for secure, user-specific expense and income management with rich analytics dashboards.',
+    stack: ['React','Node.js','Express','MongoDB','JWT','Google OAuth'],
+    highlights: [
+      'JWT authentication + Google OAuth for secure user-specific data isolation',
+      'REST APIs and responsive dashboards for transaction and spending analytics',
+      'Full-stack MERN with live deployment on Vercel',
+    ],
+    live: 'https://pocketpathbysampreet.vercel.app/',
+    github: 'https://github.com/Sampreet-G/Pocketpath',
+    color: '#FB923C',
+    featured: true,
+    tag: 'Full Stack'
+  },
+  {
+    id: 4,
     title: 'Aspire-Sync',
-    subtitle: 'Personalized Career & Education Advisor',
-    description: 'A personalized career advisor web app built for Smart India Hackathon, helping students in Jammu & Kashmir make informed decisions about courses, colleges, and career paths.',
+    subtitle: 'Career & Education Advisor',
+    description: 'A personalized career advisor web app built for Smart India Hackathon 2025, helping students make informed decisions about courses, colleges, and career paths.',
     stack: ['React','CSS','Figma','Netlify'],
     highlights: [
-      'Designed and built interactive user dashboards and wireframes in Figma',
-      'Implemented React frontend with custom CSS for a student-first UX',
-      'Competed at Smart India Hackathon (SIH) 2024',
+      'Designed interactive dashboards and wireframes in Figma',
+      'Implemented React frontend with student-first UX',
+      'Selected as Intra-College Finalist at Smart India Hackathon 2025',
     ],
     live: 'https://aspiresync.netlify.app/',
     github: 'https://github.com/Sampreet-G/Aspire-Sync',
-    color: '#79C0FF',
-    featured: true,
-    tag: 'SIH Project'
-  },
-  {
-    id: 3,
-    title: 'Netflix Clone',
-    subtitle: 'Full Stack Streaming Platform',
-    description: 'A full-stack Netflix clone replicating core features including user authentication via Firebase, dynamic movie listings from TMDB API, and a custom video player for trailers.',
-    stack: ['React','Firebase','Node.js','Express.js','Tailwind CSS','TMDB API'],
-    highlights: [
-      'Firebase authentication with user registration and login',
-      'Real-time movie data via TMDB API integration',
-      'Fully responsive with custom video player UI',
-    ],
-    live: null,
-    github: 'https://github.com/Sampreet-G/Netflix-Clone_SampreetG',
-    color: '#FF7B72',
+    color: '#60A5FA',
     featured: false,
-    tag: 'Full Stack'
+    tag: 'SIH 2025'
   }
 ]
 

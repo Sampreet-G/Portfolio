@@ -31,8 +31,8 @@ export default function About() {
               <span className={styles.highlight}> AI/ML</span> — I love building apps where both worlds collide.
             </p>
             <p className={styles.body}>
-              Outside of code, I've contributed to open source during GirlScript Summer of Code and Hacktoberfest 2024,
-              and competed in Smart India Hackathon as a frontend developer and UI/UX designer.
+              Outside of code, I've contributed to 7+ open-source projects during GirlScript Summer of Code and Hacktoberfest 2024,
+              and was selected as an Intra-College Finalist at Smart India Hackathon 2025.
             </p>
 
             <div className={styles.edu}>
@@ -40,7 +40,7 @@ export default function About() {
                 <div className={styles.eduDot}/>
                 <div>
                   <div className={styles.eduTitle}>B.Tech in CSE — NSEC, Kolkata</div>
-                  <div className={styles.eduSub}>2023 – 2027</div>
+                  <div className={styles.eduSub}>2023 – 2027 · CGPA: 7.8/10</div>
                 </div>
               </div>
               <div className={styles.eduItem}>
@@ -71,7 +71,7 @@ export default function About() {
                   <div className={styles.cardRole}>Full Stack · ML · OSS</div>
                   <div className={styles.cardLocation}>📍 Kolkata, India</div>
                   <div className={styles.cardTags}>
-                    {['React','Node.js','Python','FastAPI','MongoDB','ML'].map(t => (
+                    {['Next.js','React','Django REST','FastAPI','PostgreSQL','Docker','ML'].map(t => (
                       <span key={t} className={styles.tag}>{t}</span>
                     ))}
                   </div>

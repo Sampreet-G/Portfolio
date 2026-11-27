@@ -68,7 +68,7 @@ export default function Hero() {
         if (p.y > canvas.height) p.y = 0
         ctx.beginPath()
         ctx.arc(p.x, p.y, p.r, 0, Math.PI*2)
-        ctx.fillStyle = `rgba(126,232,162,${p.alpha})`
+        ctx.fillStyle = `rgba(129,140,248,${p.alpha})`
         ctx.fill()
       })
       for (let i=0; i<particles.length; i++) {
@@ -78,7 +78,7 @@ export default function Hero() {
           const dist = Math.sqrt(dx*dx+dy*dy)
           if (dist < 100) {
             ctx.beginPath()
-            ctx.strokeStyle = `rgba(126,232,162,${0.08*(1-dist/100)})`
+            ctx.strokeStyle = `rgba(129,140,248,${0.08*(1-dist/100)})`
             ctx.lineWidth = 0.5
             ctx.moveTo(particles[i].x, particles[i].y)
             ctx.lineTo(particles[j].x, particles[j].y)
@@ -124,8 +124,8 @@ export default function Hero() {
           </div>
 
           <p className={styles.tagline}>
-            B.Tech CSE @ NSEC '27 · Building full-stack apps and AI tools that solve real problems.
-            230+ DSA problems on LeetCode. Open to internships.
+            B.Tech CSE @ NSEC '27 · CGPA 7.8 · Building full-stack apps and AI tools that solve real problems.
+            290+ DSA problems on LeetCode. Open to internships.
           </p>
 
           <div className={styles.cta}>
@@ -140,6 +140,17 @@ export default function Hero() {
               onClick={() => document.getElementById('contact')?.scrollIntoView({behavior:'smooth'})}>
               Get In Touch
             </button>
+            <a
+              href="https://drive.google.com/file/d/your-resume-link"
+              target="_blank"
+              rel="noreferrer"
+              className={styles.btnResume}
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+              </svg>
+              Resume
+            </a>
           </div>
 
           <div className={styles.socials}>
@@ -167,11 +178,11 @@ export default function Hero() {
   `}<span className={styles.cKey}>"name"</span>{`: `}<span className={styles.cStr}>"Sampreet Ghosh"</span>{`,
   `}<span className={styles.cKey}>"role"</span>{`: `}<span className={styles.cStr}>"Full Stack + ML Dev"</span>{`,
   `}<span className={styles.cKey}>"stack"</span>{`: [
-    `}<span className={styles.cStr}>"React"</span>{`, `}<span className={styles.cStr}>"Node.js"</span>{`,
-    `}<span className={styles.cStr}>"Python"</span>{`, `}<span className={styles.cStr}>"FastAPI"</span>{`,
-    `}<span className={styles.cStr}>"MongoDB"</span>
+    `}<span className={styles.cStr}>"Next.js"</span>{`, `}<span className={styles.cStr}>"React"</span>{`,
+    `}<span className={styles.cStr}>"Django REST"</span>{`, `}<span className={styles.cStr}>"FastAPI"</span>{`,
+    `}<span className={styles.cStr}>"PostgreSQL"</span>{`, `}<span className={styles.cStr}>"Docker"</span>
 {`  ],`}
-{`  `}<span className={styles.cKey}>"dsa"</span>{`: `}<span className={styles.cNum}>"230+ LeetCode"</span>{`,
+{`  `}<span className={styles.cKey}>"dsa"</span>{`: `}<span className={styles.cNum}>"290+ LeetCode"</span>{`,
   `}<span className={styles.cKey}>"openSource"</span>{`: `}<span className={styles.cBool}>true</span>{`,
   `}<span className={styles.cKey}>"location"</span>{`: `}<span className={styles.cStr}>"Kolkata, IN"</span>{`,
   `}<span className={styles.cKey}>"available"</span>{`: `}<span className={styles.cBool}>true</span>
@@ -180,10 +191,10 @@ export default function Hero() {
 
           <div className={styles.statsRow}>
             {[
-              {num:'230+', label:'DSA Solved'},
-              {num:'3', label:'Live Projects'},
-              {num:'2', label:'OSS Contributions'},
-              {num:'5', label:'Certifications'},
+              {num:'290+', label:'DSA Solved'},
+              {num:'4', label:'Live Projects'},
+              {num:'17+', label:'OSS Contributions'},
+              {num:'4', label:'Certifications'},
             ].map(s => (
               <div key={s.label} className={styles.stat}>
                 <span className={styles.statNum}>{s.num}</span>

@@ -1,47 +1,71 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --bg: #080B10;
-  --bg2: #0D1117;
-  --bg3: #161B22;
-  --bg4: #21262D;
-  --border: #30363D;
-  --border2: #484F58;
-  --text: #E6EDF3;
-  --text2: #8B949E;
-  --text3: #6E7681;
-  --green: #7EE8A2;
-  --green2: #3FB68A;
-  --blue: #79C0FF;
-  --purple: #D2A8FF;
-  --orange: #FFA657;
-  --red: #FF7B72;
-  --yellow: #E3B341;
-  --accent: #7EE8A2;
+  /* Backgrounds — deep blue-black */
+  --bg:  #060912;
+  --bg2: #0B0F1A;
+  --bg3: #111827;
+  --bg4: #1A2236;
+
+  /* Borders */
+  --border:  #1E2D45;
+  --border2: #2E4060;
+
+  /* Text */
+  --text:  #E8EEF8;
+  --text2: #8A9BC0;
+  --text3: #5A6E8A;
+
+  /* Primary accent — electric indigo/violet */
+  --accent:  #818CF8;        /* indigo-400 */
+  --accent2: #6366F1;        /* indigo-500 */
+
+  /* Secondary palette */
+  --clr-blue:   #60A5FA;    /* sky blue */
+  --clr-purple: #C084FC;    /* violet */
+  --clr-orange: #FB923C;    /* amber */
+  --clr-red:    #F87171;    /* rose */
+  --clr-teal:   #34D399;    /* emerald */
+  --clr-yellow: #FBBF24;    /* amber */
+
+  /* Legacy aliases used throughout components */
+  --green:  #818CF8;
+  --green2: #6366F1;
+  --blue:   #60A5FA;
+  --purple: #C084FC;
+  --orange: #FB923C;
+  --red:    #F87171;
+  --yellow: #FBBF24;
+
   --font-display: 'Syne', sans-serif;
-  --font-body: 'DM Sans', sans-serif;
-  --font-mono: 'DM Mono', monospace;
+  --font-body:    'DM Sans', sans-serif;
+  --font-mono:    'DM Mono', monospace;
 }
 
 /* Light mode */
 [data-theme="light"] {
-  --bg: #FFFFFF;
-  --bg2: #F5F5F7;
-  --bg3: #EFEFEF;
-  --bg4: #E8E8E8;
-  --border: #D1D1D1;
-  --border2: #BDBDBD;
-  --text: #1A1A1A;
-  --text2: #555555;
-  --text3: #888888;
-  --green: #2D9D6E;
-  --green2: #1F7A50;
-  --blue: #0060B0;
-  --purple: #6B2E8A;
-  --orange: #CC6600;
-  --red: #D32F2F;
-  --yellow: #B8860B;
-  --accent: #2D9D6E;
+  --bg:  #F8F9FF;
+  --bg2: #F0F2FF;
+  --bg3: #E8ECFF;
+  --bg4: #DDE2FF;
+  --border:  #C5CCEE;
+  --border2: #A8B2E0;
+  --text:  #0F1333;
+  --text2: #3D4A72;
+  --text3: #6472A0;
+  --accent:  #4F46E5;
+  --accent2: #4338CA;
+  --green:   #4F46E5;
+  --green2:  #4338CA;
+  --blue:    #2563EB;
+  --purple:  #7C3AED;
+  --orange:  #D97706;
+  --red:     #DC2626;
+  --yellow:  #B45309;
+  --clr-blue:   #2563EB;
+  --clr-purple: #7C3AED;
+  --clr-orange: #D97706;
+  --clr-teal:   #059669;
 }
 
 html { scroll-behavior: smooth; }
@@ -105,6 +129,27 @@ body::before {
   opacity: 0.4;
 }
 
+/* Animated aurora background orbs */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 60vw 50vh at 20% 30%, rgba(129,140,248,0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 50vw 60vh at 80% 70%, rgba(96,165,250,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 40vw 40vh at 60% 10%, rgba(192,132,252,0.05) 0%, transparent 55%);
+  animation: auroraShift 18s ease-in-out infinite alternate;
+}
+
+@keyframes auroraShift {
+  0%   { opacity: 0.6; transform: translate(0px, 0px) scale(1); }
+  33%  { opacity: 1;   transform: translate(20px, -15px) scale(1.03); }
+  66%  { opacity: 0.7; transform: translate(-15px, 20px) scale(0.98); }
+  100% { opacity: 0.9; transform: translate(10px, 10px) scale(1.02); }
+}
+
 /* Fade-in animation */
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(28px); }
@@ -133,6 +178,24 @@ body::before {
 @keyframes marquee {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(129,140,248,0); }
+  50%       { box-shadow: 0 0 24px 4px rgba(129,140,248,0.18); }
+}
+
+/* Shimmer text utility */
+.shimmer-text {
+  background: linear-gradient(90deg, var(--text2) 0%, var(--green) 40%, var(--blue) 60%, var(--text2) 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 4s linear infinite;
 }
 
 .animate-fade-up { animation: fadeUp 0.7s ease both; }

@@ -69,7 +69,7 @@ export default function Contact() {
                 </span>
                 <div>
                   <div className={styles.linkTitle}>LeetCode</div>
-                  <div className={styles.linkSub}>230+ problems solved</div>
+                  <div className={styles.linkSub}>290+ problems solved</div>
                 </div>
               </a>
             </div>

@@ -4,40 +4,40 @@ import styles from './Skills.module.css'
 
 const skillGroups = [
   {
+    title: 'Languages',
+    icon: '⬡',
+    color: '#818CF8',
+    skills: ['Python','Java','JavaScript','TypeScript','SQL']
+  },
+  {
     title: 'Frontend',
     icon: '⬡',
-    color: '#79C0FF',
-    skills: ['React','Vite','HTML5','CSS3','JavaScript','Tailwind CSS','Bootstrap','Responsive Design','Figma']
+    color: '#60A5FA',
+    skills: ['React.js','Next.js','HTML5','CSS3','Tailwind CSS','Monaco Editor','Responsive Design','Figma']
   },
   {
     title: 'Backend',
     icon: '⬡',
-    color: '#7EE8A2',
-    skills: ['Node.js','Express.js','FastAPI','Flask','REST APIs','Python']
+    color: '#C084FC',
+    skills: ['Node.js','Express.js','Django','Django REST Framework','FastAPI','REST APIs']
   },
   {
     title: 'AI / ML',
     icon: '⬡',
-    color: '#D2A8FF',
-    skills: ['Scikit-learn','NumPy','Pandas','TF-IDF','NLP Basics','Logistic Regression','Model Deployment']
+    color: '#34D399',
+    skills: ['Scikit-learn','TF-IDF','Logistic Regression','Gemini API','LLM Applications','NumPy','Pandas']
   },
   {
-    title: 'Database & Cloud',
+    title: 'Databases & DevOps',
     icon: '⬡',
-    color: '#FFA657',
-    skills: ['MongoDB','MySQL','Firebase','Vercel','Render','GitHub Pages']
+    color: '#FB923C',
+    skills: ['PostgreSQL','MongoDB','Firebase','Redis','Celery','Docker','JWT']
   },
   {
-    title: 'Tools & Practices',
+    title: 'DSA & CS Core',
     icon: '⬡',
-    color: '#E3B341',
-    skills: ['Git','GitHub','VS Code','Postman','Jupyter Notebook','Canva','Open Source']
-  },
-  {
-    title: 'DSA & CS Fundamentals',
-    icon: '⬡',
-    color: '#FF7B72',
-    skills: ['230+ LeetCode','Data Structures','Algorithms','Problem Solving','OOP']
+    color: '#F87171',
+    skills: ['290+ LeetCode','Data Structures','Algorithms','OOP','DBMS','OS','Computer Networks']
   }
 ]
 
