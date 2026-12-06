@@ -1,15 +1,30 @@
 import React from 'react'
 import styles from './TechTicker.module.css'
 
-const techs = [
-  'React', 'Next.js', 'TypeScript', 'Python', 'Django REST',
-  'FastAPI', 'PostgreSQL', 'MongoDB', 'Docker', 'Redis',
-  'Scikit-learn', 'Node.js', 'Express', 'Tailwind CSS', 'Git',
-  'Celery', 'JWT', 'REST APIs', 'Figma', 'LLMs'
+const TECHS = [
+  'React.js',
+  'Next.js',
+  'TypeScript',
+  'Python',
+  'Django REST',
+  'FastAPI',
+  'PostgreSQL',
+  'MongoDB',
+  'Docker',
+  'Redis',
+  'Celery',
+  'Scikit-learn',
+  'TF-IDF',
+  'Node.js',
+  'Express.js',
+  'Tailwind CSS',
+  'JWT',
+  'REST APIs',
+  'Gemini API',
+  'Figma',
 ]
 
-// Duplicate for seamless loop
-const items = [...techs, ...techs]
+const ITEMS = [...TECHS, ...TECHS]
 
 export default function TechTicker() {
   return (
@@ -17,8 +32,8 @@ export default function TechTicker() {
       <div className={styles.fadeLeft} />
       <div className={styles.fadeRight} />
       <div className={styles.track}>
-        {items.map((t, i) => (
-          <span key={i} className={styles.item}>
+        {ITEMS.map((t, i) => (
+          <span key={`${t}-${i}`} className={styles.item}>
             <span className={styles.dot} />
             {t}
           </span>

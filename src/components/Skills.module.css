@@ -1,92 +1,157 @@
 .section {
-  padding: 7rem 2.5rem;
+  padding: 6.5rem 2rem;
   background: var(--bg2);
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
 }
-.visible { opacity: 1; transform: none; }
-.inner { max-width: 1200px; margin: 0 auto; }
+
+.inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
 .label {
-  display: flex; align-items: center; gap: 12px;
-  font-family: var(--font-mono); font-size: 0.85rem; color: var(--green);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--accent);
   margin-bottom: 1.5rem;
 }
-.labelNum { color: var(--green); }
-.labelLine { flex:1; max-width:260px; height:1px; background:var(--border); }
+
+.labelNum {
+  color: var(--accent);
+}
+
+.labelLine {
+  flex: 1;
+  max-width: 240px;
+  height: 1px;
+  background: var(--border);
+}
+
 .heading {
   font-family: var(--font-display);
-  font-size: clamp(2rem,4vw,3rem);
+  font-size: clamp(1.9rem, 3.8vw, 2.8rem);
   font-weight: 700;
   letter-spacing: -0.02em;
-  margin-bottom: 3rem;
+  color: var(--text);
+  margin-bottom: 2.5rem;
 }
+
 .grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.25rem;
-  margin-bottom: 2rem;
+  margin-bottom: 1.5rem;
 }
+
 .card {
-  background: var(--bg3);
+  background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 1.5rem;
-  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
-  animation: fadeUp 0.6s ease forwards;
-  opacity: 1;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
+
 .card:hover {
-  border-color: var(--card-color, var(--green));
-  transform: translateY(-3px);
-  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  border-color: var(--card-border, var(--accent-border));
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
 }
+
 .cardHeader {
-  display: flex; align-items: center; gap: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
   margin-bottom: 1rem;
 }
-.cardIcon { font-size: 1rem; }
+
+.cardBadge {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--card-color, var(--accent));
+  flex-shrink: 0;
+}
+
 .cardTitle {
   font-family: var(--font-display);
-  font-size: 0.95rem;
-  font-weight: 600;
+  font-size: 1rem;
+  font-weight: 700;
   color: var(--text);
 }
-.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
 .tag {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  padding: 3px 9px;
-  border-radius: 4px;
-  background: var(--bg4);
+  font-size: 0.74rem;
+  padding: 4px 10px;
+  border-radius: 5px;
+  background: var(--surface-elevated);
   border: 1px solid var(--border);
   color: var(--text2);
-  transition: color 0.2s, border-color 0.2s;
+  transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
 }
-.card:hover .tag { border-color: var(--card-color, var(--border)); color: var(--text); }
+
+.card:hover .tag {
+  border-color: var(--card-border, var(--border2));
+  color: var(--text);
+}
+
 .langRow {
-  display: flex; align-items: center; gap: 1rem;
-  padding: 1.25rem 1.5rem;
-  background: var(--bg3);
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1.1rem 1.4rem;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 10px;
   flex-wrap: wrap;
 }
+
 .langLabel {
-  font-family: var(--font-mono); font-size: 0.8rem; color: var(--green);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--accent);
+  font-weight: 500;
 }
+
+.langList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
 .langTag {
-  font-family: var(--font-mono); font-size: 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
   color: var(--text2);
-  padding: 3px 12px;
-  background: var(--bg4);
+  padding: 4px 12px;
+  background: var(--surface-elevated);
   border: 1px solid var(--border);
   border-radius: 999px;
 }
-@media (max-width: 900px) {
-  .grid { grid-template-columns: repeat(2,1fr); }
-  .section { padding: 5rem 1.5rem; }
+
+@media (max-width: 960px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .section {
+    padding: 5rem 1.5rem;
+  }
 }
-@media (max-width: 580px) {
-  .grid { grid-template-columns: 1fr; }
+
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .section {
+    padding: 4rem 1rem;
+  }
 }

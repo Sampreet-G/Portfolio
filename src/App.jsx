@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState, useCallback } from 'react'
+import React, { Suspense, lazy, useEffect, useRef, useState } from 'react'
 import Navbar from './components/Navbar.jsx'
 import Hero from './components/Hero.jsx'
 import TechTicker from './components/TechTicker.jsx'
@@ -10,77 +10,145 @@ import Experience from './components/Experience.jsx'
 import Certifications from './components/Certifications.jsx'
 import Contact from './components/Contact.jsx'
 import Footer from './components/Footer.jsx'
+import Modal from './components/Modal.jsx'
+
+const GitHubActivity = lazy(() => import('./components/GitHubActivity.jsx'))
+const Blog = lazy(() => import('./components/Blog.jsx'))
+const CommandPalette = lazy(() => import('./components/CommandPalette.jsx'))
+const InteractiveTerminal = lazy(() => import('./components/InteractiveTerminal.jsx'))
 
 export default function App() {
-  const cursorRef = useRef(null)
-  const ringRef = useRef(null)
-  const pos = useRef({ x: 0, y: 0 })
-  const ring = useRef({ x: 0, y: 0 })
-  const [scrollPct, setScrollPct] = useState(0)
+  const progressRef = useRef(null)
+  const [paletteOpen, setPaletteOpen] = useState(false)
+  const [terminalModalOpen, setTerminalModalOpen] = useState(false)
+  const [selectedProjectId, setSelectedProjectId] = useState(null)
+  const [selectedCertId, setSelectedCertId] = useState(null)
 
+  // Efficient scroll progress indicator without React state re-renders
   useEffect(() => {
-    const onScroll = () => {
+    let ticking = false
+    const updateProgress = () => {
+      ticking = false
       const el = document.documentElement
-      const pct = (el.scrollTop / (el.scrollHeight - el.clientHeight)) * 100
-      setScrollPct(Math.min(pct, 100))
+      const maxScroll = el.scrollHeight - el.clientHeight
+      const ratio = maxScroll > 0 ? Math.min(Math.max(el.scrollTop / maxScroll, 0), 1) : 0
+      if (progressRef.current) {
+        progressRef.current.style.transform = `scaleX(${ratio})`
+      }
     }
+
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true
+        requestAnimationFrame(updateProgress)
+      }
+    }
+
+    updateProgress()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  // Global Ctrl+K / Cmd+K shortcut for Command Palette
   useEffect(() => {
-    const move = (e) => {
-      pos.current = { x: e.clientX, y: e.clientY }
-      if (cursorRef.current) {
-        cursorRef.current.style.left = e.clientX + 'px'
-        cursorRef.current.style.top = e.clientY + 'px'
+    const onKeyDown = (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault()
+        setPaletteOpen((prev) => !prev)
       }
     }
-    window.addEventListener('mousemove', move)
-    let raf
-    const animate = () => {
-      ring.current.x += (pos.current.x - ring.current.x) * 0.12
-      ring.current.y += (pos.current.y - ring.current.y) * 0.12
-      if (ringRef.current) {
-        ringRef.current.style.left = ring.current.x + 'px'
-        ringRef.current.style.top = ring.current.y + 'px'
-      }
-      raf = requestAnimationFrame(animate)
-    }
-    raf = requestAnimationFrame(animate)
-    return () => { window.removeEventListener('mousemove', move); cancelAnimationFrame(raf) }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
   }, [])
+
+  const openCertificateFromExperience = (certId) => {
+    document.getElementById('certifications')?.scrollIntoView({ behavior: 'smooth' })
+    setSelectedCertId(certId)
+  }
 
   return (
     <>
-      {/* Scroll progress bar */}
-      <div style={{
-        position: 'fixed', top: 0, left: 0, zIndex: 10000,
-        height: '2px',
-        width: `${scrollPct}%`,
-        background: 'linear-gradient(90deg, var(--green), var(--blue))',
-        transition: 'width 0.1s linear',
-        pointerEvents: 'none'
-      }} />
-      <div ref={cursorRef} className="cursor" />
-      <div ref={ringRef} className="cursor-ring" />
-      <Navbar />
-      <main>
-        <Hero />
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
+
+      <div
+        ref={progressRef}
+        aria-hidden="true"
+        style={{
+          position: 'fixed',
+          top: 0,
+          left: 0,
+          right: 0,
+          height: '2px',
+          zIndex: 10000,
+          background: 'linear-gradient(90deg, var(--accent), var(--accent2))',
+          transform: 'scaleX(0)',
+          transformOrigin: 'left center',
+          pointerEvents: 'none',
+        }}
+      />
+
+      <Navbar onOpenPalette={() => setPaletteOpen(true)} />
+
+      <main id="main-content" tabIndex={-1}>
+        <Hero
+          onOpenPalette={() => setPaletteOpen(true)}
+          onOpenTerminal={() => setTerminalModalOpen(true)}
+        />
         <TechTicker />
         <About />
         <SectionDivider />
         <Skills />
         <SectionDivider flip={true} />
-        <Projects />
+        <Projects
+          selectedProjectId={selectedProjectId}
+          onSelectProject={setSelectedProjectId}
+        />
         <SectionDivider />
-        <Experience />
+        <Experience onOpenCertificate={openCertificateFromExperience} />
         <SectionDivider flip={true} />
-        <Certifications />
+        <Suspense fallback={null}>
+          <GitHubActivity />
+        </Suspense>
+        <SectionDivider />
+        <Certifications
+          selectedCertId={selectedCertId}
+          onSelectCert={setSelectedCertId}
+        />
+        <SectionDivider flip={true} />
+        <Suspense fallback={null}>
+          <Blog />
+        </Suspense>
         <SectionDivider />
         <Contact />
       </main>
-      <Footer />
+
+      <Footer
+        onOpenPalette={() => setPaletteOpen(true)}
+        onOpenTerminal={() => setTerminalModalOpen(true)}
+      />
+
+      <Suspense fallback={null}>
+        <CommandPalette
+          isOpen={paletteOpen}
+          onClose={() => setPaletteOpen(false)}
+          onSelectProject={(id) => setSelectedProjectId(id)}
+          onOpenTerminal={() => setTerminalModalOpen(true)}
+        />
+      </Suspense>
+
+      <Modal
+        isOpen={terminalModalOpen}
+        onClose={() => setTerminalModalOpen(false)}
+        title="Interactive Portfolio Terminal"
+        subtitle="Simulated Shell · Safe Client-Side Commands"
+        maxWidth={720}
+      >
+        <Suspense fallback={null}>
+          <InteractiveTerminal autoFocus={true} />
+        </Suspense>
+      </Modal>
     </>
   )
 }

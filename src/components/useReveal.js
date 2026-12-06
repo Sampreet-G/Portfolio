@@ -1,27 +1,44 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
-export function useReveal(threshold = 0.1) {
+export function useReveal(threshold = 0.06) {
   const ref = useRef(null)
+  const [visible, setVisible] = useState(false)
 
   useEffect(() => {
-    if (!window.IntersectionObserver) return
-    if (ref.current) {
-      ref.current.style.opacity = '0'
-      ref.current.style.transform = 'translateY(24px)'
-    }
-    const obs = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) {
-        if (ref.current) {
-          ref.current.style.transition = 'opacity 0.7s ease, transform 0.7s ease'
-          ref.current.style.opacity = '1'
-          ref.current.style.transform = 'none'
-        }
-        obs.disconnect()
-      }
-    }, { threshold })
-    if (ref.current) obs.observe(ref.current)
-    return () => obs.disconnect()
-  }, [])
+    const el = ref.current
+    if (!el) return
 
-  return { ref }
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    if (prefersReduced || !window.IntersectionObserver) {
+      setVisible(true)
+      el.style.opacity = '1'
+      el.style.transform = 'none'
+      return
+    }
+
+    el.style.opacity = '0'
+    el.style.transform = 'translateY(18px)'
+
+    const obs = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true)
+          el.style.transition = 'opacity 0.55s ease, transform 0.55s ease'
+          el.style.opacity = '1'
+          el.style.transform = 'none'
+          obs.disconnect()
+        }
+      },
+      { threshold, rootMargin: '0px 0px -30px 0px' }
+    )
+
+    obs.observe(el)
+    return () => obs.disconnect()
+  }, [threshold])
+
+  return { ref, visible }
 }
